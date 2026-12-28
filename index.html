@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仕途人生 · 官方网站</title>
+<meta name="description" content="《仕途人生》官方网站：官场升职模拟游戏。从科员起步，一路走到正国级。v1.0.0-beta.1 测试版即将发布。">
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body {
+    background: #140a0a url("assets/bg-main.webp") center top / cover fixed;
+    color: #f0e3c0;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  a { color: #e8c15a; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 44px 0 8px; }
+  h2 {
+    font-size: 24px; color: #e8c15a; letter-spacing: 4px;
+    border-bottom: 1px solid #6b3a1e; padding-bottom: 10px; margin-bottom: 20px;
+  }
+  h3 { font-size: 18px; color: #f0d48a; margin: 22px 0 8px; }
+  p { margin-bottom: 12px; color: #e6d6ae; }
+  .muted { color: #b9a583; font-size: 14px; }
+  .tag {
+    display: inline-block; font-size: 12px; color: #1a0d06;
+    background: #d4af37; border-radius: 4px; padding: 1px 8px; margin-right: 6px;
+    vertical-align: middle; font-weight: bold;
+  }
+  .tag.ghost { background: transparent; color: #d4af37; border: 1px solid #d4af37; }
+  .tag.red { background: #c0392b; color: #ffe9c9; }
+
+  /* 顶栏 */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(20, 10, 10, 0.94);
+    border-bottom: 1px solid #6b3a1e;
+    backdrop-filter: blur(4px);
+  }
+  .nav { display: flex; align-items: center; gap: 12px; padding: 10px 16px; max-width: 960px; margin: 0 auto; }
+  .nav .logo { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+  .nav .name { font-size: 20px; font-weight: bold; color: #e8c15a; letter-spacing: 4px; white-space: nowrap; }
+  .nav .links { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav .links a { color: #e6d6ae; text-decoration: none; font-size: 14px; white-space: nowrap; }
+  .nav .links a:hover { color: #e8c15a; }
+
+  /* 首屏 */
+  .hero {
+    text-align: center; padding: 56px 16px 40px;
+    background: linear-gradient(rgba(20,10,10,0.55), rgba(20,10,10,0.82)), url("assets/bg-main.webp") center / cover;
+  }
+  .hero .icon {
+    width: min(280px, 72vw); margin: 0 auto 18px;
+    border-radius: 24px; border: 2px solid #d4af37;
+    box-shadow: 0 0 42px rgba(212, 175, 55, 0.35);
+  }
+  .hero h1 { font-size: 34px; letter-spacing: 10px; color: #f5d97a; text-indent: 10px; }
+  .hero .slogan { color: #e6d6ae; margin: 10px 0 6px; font-size: 17px; }
+  .hero .ver { margin: 14px 0 22px; }
+  .btn {
+    display: inline-block; padding: 13px 34px; border-radius: 10px;
+    font-size: 17px; font-weight: bold; text-decoration: none; border: none; cursor: pointer;
+  }
+  .btn.gold { background: linear-gradient(180deg, #e8c15a, #b8860b); color: #1a0d06; }
+  .btn.disabled { background: #4a3a28; color: #cbb98d; cursor: not-allowed; }
+  .btn.ghost { background: transparent; border: 1px solid #d4af37; color: #e8c15a; }
+  .hero .note { margin-top: 14px; font-size: 14px; color: #b9a583; }
+
+  /* 卡片 */
+  .card {
+    background: rgba(36, 18, 18, 0.92);
+    border: 1px solid #6b3a1e; border-radius: 14px;
+    padding: 20px; margin-bottom: 16px;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid .card { margin-bottom: 0; }
+  .card ul { padding-left: 20px; }
+  .card li { margin-bottom: 6px; color: #e6d6ae; }
+  .card li b { color: #f0d48a; }
+  .rankline { font-size: 15px; line-height: 2; color: #e6d6ae; word-break: break-word; }
+  .rankline b { color: #e8c15a; }
+
+  /* 截图 */
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  figure { background: rgba(36,18,18,0.92); border: 1px solid #6b3a1e; border-radius: 14px; overflow: hidden; }
+  figure img { width: 100%; }
+  figure img.tall { aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
+  figcaption { padding: 12px 14px; font-size: 14px; color: #e6d6ae; }
+  figcaption b { color: #f0d48a; display: block; font-size: 15px; margin-bottom: 2px; }
+  .placeholder {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 220px; padding: 24px; text-align: center;
+    background: rgba(36,18,18,0.92); border: 1px dashed #8a6d3b; border-radius: 14px;
+    color: #b9a583; font-size: 15px;
+  }
+  .placeholder b { color: #e8c15a; font-size: 16px; margin-bottom: 6px; }
+
+  /* 公告 */
+  .notice-list { list-style: none; }
+  .notice-list li {
+    background: rgba(36,18,18,0.92); border: 1px solid #6b3a1e; border-left: 4px solid #d4af37;
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 12px;
+  }
+  .notice-list .date { color: #b9a583; font-size: 13px; }
+  .notice-list .title { color: #f0d48a; font-size: 17px; font-weight: bold; margin: 2px 0 4px; }
+
+  /* 心路历程 */
+  .draft {
+    border: 1px dashed #8a6d3b; border-radius: 12px; padding: 18px; margin-top: 16px;
+    background: rgba(212, 175, 55, 0.06);
+  }
+  .draft .draft-label { color: #e8c15a; font-weight: bold; margin-bottom: 8px; }
+  .facts li { margin-bottom: 6px; }
+
+  /* 下载 / 账号 */
+  .download { text-align: center; padding: 28px 20px; }
+  .download .big { font-size: 20px; color: #f0d48a; margin-bottom: 6px; }
+  .account { text-align: center; padding: 28px 20px; }
+
+  footer {
+    margin-top: 48px; padding: 26px 16px 34px; text-align: center;
+    border-top: 1px solid #6b3a1e; color: #b9a583; font-size: 14px;
+    background: rgba(20, 10, 10, 0.9);
+  }
+  footer p { margin-bottom: 4px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+    .grid, .shots { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; letter-spacing: 8px; text-indent: 8px; }
+    .nav .name { font-size: 17px; letter-spacing: 2px; }
+    section { padding: 32px 0 4px; }
+    h2 { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <img class="logo" src="assets/icon.webp" alt="仕途人生图标">
+    <span class="name">仕途人生</span>
+    <div class="links">
+      <a href="#intro">游戏介绍</a>
+      <a href="#shots">实机截图</a>
+      <a href="#notice">公告</a>
+      <a href="#why">为什么做</a>
+      <a href="#download">下载</a>
+    </div>
+  </nav>
+</header>
+
+<!-- 首屏 -->
+<div class="hero">
+  <img class="icon" src="assets/icon.webp" alt="仕途人生游戏图标：红袍官员特写，金印在胸前，金色书法标题“仕途人生”">
+  <h1>仕途人生</h1>
+  <p class="slogan">做一个选择，走一任仕途。你在其中，也在局中。</p>
+  <p class="muted">官场升职模拟 · 单机 · 离线可玩 · 无广告 · 无内购</p>
+  <p class="ver"><span class="tag">v1.0.0-beta.1 测试版</span><span class="tag red">首版打包中</span></p>
+  <a class="btn disabled" href="#download">安卓 APK 打包中</a>
+  <p class="note">首版安装包完成后，将在这里上架下载链接与更新日志。</p>
+</div>
+
+<main class="wrap">
+
+  <!-- 游戏介绍 -->
+  <section id="intro">
+    <h2>游戏介绍</h2>
+    <div class="card">
+      <p>《仕途人生》是一款官场升职模拟游戏。你从一名科员起步，每天处理政务、走访群众、学习进修、经营人脉，一步步往上走——能走到哪一级，全看你每天的选择。</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>每天怎么玩</h3>
+        <ul>
+          <li><b>每天 10 点行动力</b>，处理政务、走访、学习、社交等行动各耗 1–3 点。</li>
+          <li>点<b>“结束今天”</b>进入下一天：日期加 1、天气随机、行动力回满、月结工资、每天扣 50 元生活费。</li>
+          <li>每天有概率触发事件：<b>10% 特殊事件</b>（巡视、干部交流、下属背叛、家族牵连等）、<b>20% 日常事件</b>。</li>
+          <li>有的决定不会立刻见效——批的项目可能 3 年后被查，提拔的干部可能 2 年后出事。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>9 大属性</h3>
+        <ul>
+          <li><b>绩效 / 业务 / 名声 / 民生 / 基建 / 项目</b>——干出来的政绩。</li>
+          <li><b>廉洁 / 健康 / 家庭</b>——守不住底线，走再高也会掉下来。</li>
+          <li>另有<b>金钱、满意度、任务数、违规 / 警告计数</b>，共同决定你的综合评分。</li>
+          <li>寿命 72–86 岁随机：退休、落马、登顶，都是可能的结局。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>官职晋升：11 级</h3>
+      <p class="rankline"><b>科员 → 副科长 → 科长 → 副处长 → 处长 → 副厅长 → 厅长 → 副省长 → 省长 → 副国级 → 正国级</b></p>
+      <p>每级有不同的工资（5200–50000 元 / 月）、管理人数（10–10000 人）与岗位。晋升要看任务数、属性和任职情况，廉洁和满意度不够、违规太多都升不上去——晋升进度会在游戏里实时显示。</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>事件与抉择</h3>
+        <ul>
+          <li>8 大事件池：工作、会议、社交、学习、生活、危机、雨天、家庭。</li>
+          <li>媒体专访、记者发布会、遴选题、公文写作、项目书、大会案例等题库。</li>
+          <li>时限任务（2–6 天），超期要扣属性。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>人脉与权力场</h3>
+        <ul>
+          <li><b>下属与人脉</b>：忠诚、能力、野心各不相同，求助每人限 3 次。</li>
+          <li><b>常委会</b>（副处以上）：7 位常委，3 张牌——人情、承诺、施压，拿到 4 票才通过。</li>
+          <li><b>银行</b>：活期、定期、消费贷、房贷、经营贷，月供自动扣，信用分影响额度。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>地图</h3>
+      <p>辖区地图为 7×7 格子，按姓名、年份与工作城市做种子生成，9 类建筑（政府、学校、医院、工厂、商业、住宅、公园、道路、空地）分布其间，下方附城市数据（GDP / 债务 / 民生 / 生态）。换工作城市后，地图会跟着变。</p>
+      <p class="muted">地图玩法（点击格子、出行消耗）正在 v1 测试版中完善，地图界面的实机截图见下方，待 v1 发布后补上。</p>
+      <img src="assets/bg-map.webp" alt="仕途人生游戏地图背景图（游戏真实素材）" loading="lazy">
+      <p class="muted">↑ 地图背景图 · 游戏真实素材</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>存档</h3>
+        <ul>
+          <li>自动存档 + <b>3 个手动存档槽</b>，支持存档导出 / 导入。</li>
+          <li>结局图鉴：打出来的结局都会被记录下来。</li>
+          <li>18 个成就、每日签到、人生统计、事件回顾。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>小游戏</h3>
+        <ul>
+          <li>手机里有 11 个小游戏：2048、贪吃蛇、扫雷、打地鼠等，每天 5 次。</li>
+          <li>政务页另有 4 个专业小游戏（如信访调处），需要行动力。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>创角</h3>
+      <p>姓名、性别、出身（7 档家庭）、学校与专业（20 个）、出生日期、起始日期、难度（简单 / 普通 / 困难 / 地狱）——开局不同，路也不同。</p>
+      <p class="muted">以上内容以 v1.0.0-beta.1 测试版实测为准；页面所写均来自游戏源码与试玩验收，未编造不存在的功能。</p>
+    </div>
+  </section>
+
+  <!-- 实机截图 -->
+  <section id="shots">
+    <h2>实机截图</h2>
+    <p class="muted">以下均为真实试玩截图，未使用 AI 生成图冒充。地图界面与更多玩法的截图，将在 v1 发布后补上。</p>
+    <div class="shots" style="margin-top:16px;">
+      <figure>
+        <img class="tall" src="assets/shot-menu.png" alt="仕途人生主菜单实机截图：v1.0.0-beta.1 测试版，新的人生、存档槽、继续上次游戏" loading="lazy">
+        <figcaption><b>主菜单</b><span class="tag">实机截图</span>v1.0.0-beta.1 测试版：新的人生、3 个存档槽、继续上次游戏。</figcaption>
+      </figure>
+      <figure>
+        <img class="tall" src="assets/shot-home.png" alt="仕途人生政务主页实机截图：乡镇街道科员，行动力 10/10，晋升进度与 9 大属性" loading="lazy">
+        <figcaption><b>政务主页</b><span class="tag">实机截图</span>行动力、晋升进度、9 大属性与底部导航都在一屏里。</figcaption>
+      </figure>
+      <figure>
+        <img class="tall" src="assets/shot-apply.png" alt="仕途人生报考选择实机截图：报考省直机关、市直机关或乡镇街道" loading="lazy">
+        <figcaption><b>报考选择</b><span class="tag">实机截图</span>毕业了，决定考公：省直、市直、乡镇，难度与起点各不相同。</figcaption>
+      </figure>
+      <figure>
+        <img class="tall" src="assets/shot-create.png" alt="仕途人生创角实机截图：选择出身背景" loading="lazy">
+        <figcaption><b>创角</b><span class="tag">实机截图</span>出身背景选择：家里什么条件，开局就是什么底子。</figcaption>
+      </figure>
+      <figure>
+        <img class="tall" src="assets/splash.webp" alt="仕途人生启动画面（游戏真实素材）" loading="lazy">
+        <figcaption><b>启动画面</b><span class="tag">游戏素材</span>游戏启动图 · 真实素材。</figcaption>
+      </figure>
+      <div class="placeholder">
+        <b>地图界面</b>
+        <span>实机截图待 v1 发布后补上</span>
+        <span class="muted" style="margin-top:8px;">这里不放假图，等真机截图出来再上。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 公告 -->
+  <section id="notice">
+    <h2>公告</h2>
+    <ul class="notice-list">
+      <li>
+        <div class="date">2026-12-28</div>
+        <div class="title">v1.0.0-beta.1 测试版正在打包，首版即将发布</div>
+        <p>首版安卓安装包正在打包。完成后，下载区将上架 APK 下载链接与更新日志，官网同步更新。请留意本页公告。</p>
+      </li>
+    </ul>
+    <p class="muted">更多公告将在此更新；每次发版都会在这里说明改了什么。</p>
+  </section>
+
+  <!-- 为什么做 -->
+  <section id="why">
+    <h2>为什么要做《仕途人生》</h2>
+    <div class="card">
+      <ul class="facts">
+        <li>创作者<b>冷偌宸，17 岁</b>，在太原。没有电脑，只有一部手机和一台云主机，游戏就是在这上面一点点做出来的。</li>
+        <li>游戏从一个约 <b>1.48MB、3.3 万行</b>的单文件 HTML 开始，现在正在修 bug、做地图、打包安卓 APK、建这个官网。</li>
+        <li>目标很简单：做成一个<b>完整可玩</b>的官场升职模拟游戏——能在手机上安装，能存档，能更新，而不是一个只能看的半成品。</li>
+      </ul>
+      <div class="draft">
+        <div class="draft-label">创作者的话（草稿 · 待用户改写）</div>
+        <p>我想做一个能让人从科员一路走到正国级的游戏，把每天的选择、每次晋升都做成能玩的东西。现在它还是个测试版，我会一直把它做下去。</p>
+        <p class="muted">↑ 这段是草稿，等创作者本人改写后再换成正式版本。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section id="download">
+    <h2>下载</h2>
+    <div class="card download">
+      <p class="big">安卓版 APK</p>
+      <p><span class="tag">当前版本 v1.0.0-beta.1 测试版</span></p>
+      <p><button class="btn disabled" type="button" disabled>打包中，暂无下载链接</button></p>
+      <p class="muted">首版正在打包。完成后，这里会上架下载链接、版本号与更新日志。安装包免费提供，不收费。</p>
+      <p class="muted">上架后，游戏启动时会自动检测新版本。</p>
+    </div>
+  </section>
+
+  <!-- 账号 -->
+  <section id="account">
+    <h2>登录与云端存档</h2>
+    <div class="card account">
+      <p>
+        <button class="btn ghost" type="button" disabled>登录（即将上线）</button>
+        &nbsp;
+        <button class="btn ghost" type="button" disabled>注册（即将上线）</button>
+      </p>
+      <p class="muted">账号系统随新官网重建，部署完成后接通云端存档，届时登录后可在不同设备间同步存档。当前暂不可用，请先用游戏内的本地存档（自动存档 + 3 个手动槽位 + 导出 / 导入）。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>《仕途人生》官方网站 · 官网地址：shiturensheng.github.io</p>
+  <p>作者：冷偌宸 · QQ群 1103845215 · 腾讯频道 #shiturenshen26</p>
+  <p>当前版本 v1.0.0-beta.1（测试版 · 打包中）· 2026-12-28</p>
+</footer>
+
+</body>
+</html>
