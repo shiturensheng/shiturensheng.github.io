@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>抢先注册 · 仕途人生</title>
+<meta name="description" content="《仕途人生》抢先注册：游戏上线第一时间通知你。">
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+  body {
+    background: #140a0a url("assets/bg-main.webp") center top / cover fixed;
+    color: #f0e3c0;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  a { color: #e8c15a; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 44px 0 8px; }
+  h1 {
+    font-size: 30px; color: #f5d97a; letter-spacing: 6px; text-align: center;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 24px; color: #e8c15a; letter-spacing: 4px;
+    border-bottom: 1px solid #6b3a1e; padding-bottom: 10px; margin-bottom: 20px;
+  }
+  p { margin-bottom: 12px; color: #e6d6ae; }
+  .muted { color: #b9a583; font-size: 14px; }
+  .center { text-align: center; }
+
+  /* 顶栏 */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(20, 10, 10, 0.94);
+    border-bottom: 1px solid #6b3a1e;
+    backdrop-filter: blur(4px);
+  }
+  .nav { display: flex; align-items: center; gap: 12px; padding: 10px 16px; max-width: 960px; margin: 0 auto; }
+  .nav .logo { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+  .nav .name { font-size: 20px; font-weight: bold; color: #e8c15a; letter-spacing: 4px; white-space: nowrap; }
+  .nav .links { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+  .nav .links a { color: #e6d6ae; text-decoration: none; font-size: 14px; white-space: nowrap; }
+  .nav .links a:hover { color: #e8c15a; }
+  .nav .links a.gold { color: #e8c15a; font-weight: bold; }
+
+  .card {
+    background: rgba(36, 18, 18, 0.92);
+    border: 1px solid #6b3a1e; border-radius: 14px;
+    padding: 24px 20px; margin-bottom: 16px;
+  }
+
+  /* 表单 */
+  form label { display: block; color: #f0d48a; font-weight: bold; margin: 16px 0 6px; }
+  form label:first-child { margin-top: 0; }
+  form input[type="text"], form textarea {
+    width: 100%; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid #6b3a1e; background: rgba(20, 10, 10, 0.85);
+    color: #f0e3c0; font-size: 16px; font-family: inherit;
+  }
+  form input[type="text"]:focus, form textarea:focus {
+    outline: none; border-color: #d4af37;
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+  }
+  form textarea { min-height: 84px; resize: vertical; }
+  .btn {
+    display: inline-block; padding: 13px 34px; border-radius: 10px;
+    font-size: 17px; font-weight: bold; text-decoration: none; border: none; cursor: pointer;
+  }
+  .btn.gold { background: linear-gradient(180deg, #e8c15a, #b8860b); color: #1a0d06; }
+  .btn.ghost { background: transparent; border: 1px solid #d4af37; color: #e8c15a; }
+  .submit-row { margin-top: 22px; text-align: center; }
+
+  footer {
+    margin-top: 48px; padding: 26px 16px 34px; text-align: center;
+    border-top: 1px solid #6b3a1e; color: #b9a583; font-size: 14px;
+    background: rgba(20, 10, 10, 0.9);
+  }
+  footer p { margin-bottom: 4px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+    h1 { font-size: 26px; }
+    .nav .name { font-size: 17px; letter-spacing: 2px; }
+    section { padding: 32px 0 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <img class="logo" src="assets/icon.webp" alt="仕途人生图标">
+    <span class="name">仕途人生</span>
+    <div class="links">
+      <a href="index.html">首页</a>
+      <a class="gold" href="register.html">抢先注册</a>
+      <a href="index.html#download">下载</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section>
+    <h1>抢先注册</h1>
+    <p class="center">游戏上线，第一时间通知你。只留昵称和一个联系方式。</p>
+
+    <div class="card">
+      <form action="https://formsubmit.co/lenruocheng1556666606@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="仕途人生 · 新人抢先注册">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://shiturensheng.github.io/register-done.html">
+
+        <label for="nickname">昵称 *</label>
+        <input type="text" id="nickname" name="昵称" placeholder="游戏里想叫什么" required maxlength="30">
+
+        <label for="contact">联系方式 *</label>
+        <input type="text" id="contact" name="联系方式" placeholder="手机号 / QQ / 微信，留一个就行" required maxlength="50">
+
+        <label for="note">想说的话（可选）</label>
+        <textarea id="note" name="备注" placeholder="比如：最想玩哪个玩法、想先冲到哪一级" maxlength="200"></textarea>
+
+        <div class="submit-row">
+          <button class="btn gold" type="submit">提交注册</button>
+        </div>
+      </form>
+    </div>
+
+    <p class="muted">这是上线通知名单，不是游戏账号。正式账号（登录 + 云端存档）随首版上线，到时再注册登录。你的信息只发到作者邮箱，不公开、不外泄。</p>
+    <p class="center"><a class="btn ghost" href="index.html">← 回官网首页</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>《仕途人生》官方网站 · 官网地址：shiturensheng.github.io</p>
+  <p>作者：冷偌宸 · QQ群 1103845215 · 腾讯频道 #shiturenshen26</p>
+  <p>当前版本 v1.0.0-beta.1（测试版 · 打包中）· 2026-12-28</p>
+</footer>
+
+</body>
+</html>
